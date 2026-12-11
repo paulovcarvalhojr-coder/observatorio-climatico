@@ -11,12 +11,12 @@
       "daily": "temperature_2m_min,temperature_2m_max,precipitation_sum",
       "timezone": "America/Sao_Paulo"
     },
-    "data_coleta": "2026-11-26T10:13:19"
+    "data_coleta": "2026-12-11T14:22:23"
   },
   "resposta_api": {
     "latitude": -23.514938,
     "longitude": -46.610504,
-    "generationtime_ms": 0.1747608184814453,
+    "generationtime_ms": 0.16641616821289062,
     "utc_offset_seconds": -10800,
     "timezone": "America/Sao_Paulo",
     "timezone_abbreviation": "GMT-3",
