@@ -22,6 +22,27 @@ con.close()
 
 NORMAL_SETEMBRO_MM = 83  # normal climatológica de setembro, INMET (Mirante de Santana)
 
+# Faixas adotadas neste projeto para traduzir o total diário de chuva (mm) em palavras.
+# Incluídas depois da devolutiva: "não tenho noção do que é 20 mm ou 100 mm".
+FAIXAS_CHUVA = [(1, "sem chuva ou garoa"), (10, "fraca"), (25, "moderada"), (50, "forte")]
+
+
+def intensidade(mm):
+    if mm is None or mm != mm:  # ausente (NaN): não é zero
+        return "sem dado"
+    for limite, rotulo in FAIXAS_CHUVA:
+        if mm < limite:
+            return rotulo
+    return "muito forte"
+
+
+LEGENDA_CHUVA = (
+    "**Como ler os milímetros:** 1 mm de chuva = 1 litro de água em cada metro quadrado de chão. "
+    "Total do dia: menos de 1 mm = sem chuva ou garoa · 1 a 10 mm = fraca · 10 a 25 mm = moderada · "
+    "25 a 50 mm = forte · 50 mm ou mais = muito forte. Faixas aproximadas, adotadas neste projeto para "
+    "facilitar a leitura."
+)
+
 inicio = registros["data"].min().strftime("%d/%m/%Y")
 fim = registros["data"].max().strftime("%d/%m/%Y")
 
@@ -56,6 +77,7 @@ with g1:
 with g2:
     st.subheader("Precipitação diária (mm)")
     st.bar_chart(serie["precipitacao"])
+    st.caption(LEGENDA_CHUVA)
 
 # Perguntas analíticas
 st.header("Perguntas analíticas")
@@ -67,8 +89,10 @@ st.markdown("**2. Quais foram os dias mais chuvosos?**")
 if p2.empty:
     st.write("Nenhum dia com pelo menos 1 mm de chuva no período.")
 else:
-    st.dataframe(p2.assign(data=p2["data"].dt.strftime("%d/%m/%Y"))
-                 .rename(columns={"data": "Dia", "precipitacao_mm": "Chuva (mm)"}), hide_index=True)
+    st.dataframe(p2.assign(data=p2["data"].dt.strftime("%d/%m/%Y"),
+                           intensidade=p2["precipitacao_mm"].map(intensidade))
+                 .rename(columns={"data": "Dia", "precipitacao_mm": "Chuva (mm)",
+                                  "intensidade": "Intensidade"}), hide_index=True)
 
 st.markdown("**3. Quais dias tiveram a maior diferença entre mínima e máxima?**")
 st.write(f"Amplitude térmica média do período: {amplitude_media:.1f} °C.")
@@ -89,9 +113,10 @@ else:
 
 # Tabela de registros
 st.header("Registros diários")
-st.dataframe(registros.assign(data=registros["data"].dt.strftime("%d/%m/%Y")).rename(columns={
+st.dataframe(registros.assign(data=registros["data"].dt.strftime("%d/%m/%Y"),
+                              intensidade=registros["precipitacao"].map(intensidade)).rename(columns={
     "data": "Data", "temperatura_min": "Mínima (°C)", "temperatura_max": "Máxima (°C)",
-    "precipitacao": "Precipitação (mm)"}), hide_index=True, width="stretch")
+    "precipitacao": "Precipitação (mm)", "intensidade": "Chuva"}), hide_index=True, width="stretch")
 
 # Limitações
 st.header("Como ler estes dados")
