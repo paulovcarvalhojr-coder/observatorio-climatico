@@ -1,0 +1,12 @@
+# Ambiente virtual e arquivos temporários
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Informações sensíveis
+.env
+
+# Banco gerado (recriado com python src/banco.py)
+*.duckdb
+*.duckdb.wal
