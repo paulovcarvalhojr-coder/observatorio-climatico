@@ -1,7 +1,7 @@
 ---
 title: "Atividade de Estudo 2 (AE2-2): Desenho da solução de dados"
 subtitle: "Observatório Climático Local"
-author: "Paulo [sobrenome] · Projeto Integrador Extensionista 2 · Prof. Luiz Henrique"
+author: "Paulo Vitor de Carvalho Junior · Projeto Integrador Extensionista 2 · Prof. Luiz Henrique"
 date: "Novembro de 2026"
 lang: pt-BR
 ---
@@ -17,7 +17,7 @@ Este documento apresenta o desenho técnico do Observatório Climático Local an
 - **Variáveis (3):** temperatura mínima diária, temperatura máxima diária e precipitação diária acumulada.
 - **Ferramentas:** API histórica Open-Meteo, Python e Requests, pandas, DuckDB e SQL, Streamlit e GitHub.
 
-**Ajustes em relação à AE1:** [descrever aqui, se houver. Exemplo: a umidade foi substituída pela temperatura mínima para permitir a análise de amplitude térmica e a checagem "mínima não superior à máxima".]
+**Ajustes em relação à AE1:** não houve ajustes. A localidade, o período, as três variáveis, as perguntas analíticas e os indicadores definidos na AE1 foram mantidos integralmente.
 
 # 1. Dicionário de dados (versão 1)
 
@@ -128,7 +128,7 @@ O painel terá título, localidade e período, fonte e unidades, três indicador
 
 # 5. Atualização do GitHub
 
-Repositório: [inserir link]
+Repositório: <https://github.com/paulovcarvalhojr-coder/observatorio-climatico>
 
 Estrutura de pastas:
 
